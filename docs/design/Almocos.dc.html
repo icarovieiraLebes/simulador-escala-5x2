@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folgas por dia e almoços</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1020px; box-sizing: border-box; padding: 48px; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600; color: #006847">Escala 5x2 · Filial [NOME DA FILIAL]</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700">Folgas e almoços</h1>
+<p style="margin: 0; font-size: 16px; color: #505059">Os números mostram quantas pessoas estão na loja. Dados fictícios.</p>
+</div>
+<h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 700">Folgas por dia</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 12px; min-height: 150px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 16px; font-weight: 700">{{d.d}}</span>
+<sc-if value="{{d.l1}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #FAC775; color: #633806">{{d.c}}</span></sc-if>
+<sc-if value="{{d.l2}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #E1F5EE; color: #085041">{{d.c}}</span></sc-if>
+<sc-if value="{{d.l3}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #9FE1CB; color: #085041">{{d.c}}</span></sc-if>
+<sc-if value="{{d.l4}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #5DCAA5; color: #04342C">{{d.c}}</span></sc-if>
+</div>
+<sc-for list="{{d.offs}}" as="o" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 0">
+<span style="font-size: 15px">{{o.name}}</span>
+<span style="font-size: 13px; color: #505059">{{o.sector}}</span>
+</div>
+</sc-for>
+<sc-if value="{{d.empty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #505059">{{d.emptyLabel}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 700">Almoços (fixos para a semana toda)</h2>
+<div style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; overflow: hidden">
+<table style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px">
+<thead>
+<tr>
+<th style="width: 340px; text-align: left; padding: 10px 16px; font-weight: 600; color: #505059; background: #f2f2f4; border-bottom: 1px solid #e1e1e6">Bloco de almoço</th>
+<sc-for list="{{dayNames}}" as="n" hint-placeholder-count="6">
+<th style="padding: 10px 4px; font-weight: 600; color: #505059; background: #f2f2f4; border-bottom: 1px solid #e1e1e6; border-left: 1px solid #e1e1e6">{{n.d}}</th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="3">
+<tr>
+<td style="padding: 12px 16px; border-bottom: 1px solid #e1e1e6; line-height: 1.4"><span style="display: block; font-weight: 700">{{b.label}}</span><span style="font-size: 14px; color: #505059">{{b.who}}</span></td>
+<sc-for list="{{b.cells}}" as="c" hint-placeholder-count="6">
+<sc-if value="{{c.l1}}" hint-placeholder-val="{{ false }}"><td style="text-align: center; font-weight: 700; background: #FAC775; color: #633806; border-bottom: 1px solid #e1e1e6; border-left: 1px solid #e1e1e6">{{c.c}}</td></sc-if>
+<sc-if value="{{c.l2}}" hint-placeholder-val="{{ true }}"><td style="text-align: center; font-weight: 700; background: #E1F5EE; color: #085041; border-bottom: 1px solid #e1e1e6; border-left: 1px solid #e1e1e6">{{c.c}}</td></sc-if>
+<sc-if value="{{c.l3}}" hint-placeholder-val="{{ false }}"><td style="text-align: center; font-weight: 700; background: #9FE1CB; color: #085041; border-bottom: 1px solid #e1e1e6; border-left: 1px solid #e1e1e6">{{c.c}}</td></sc-if>
+<sc-if value="{{c.l4}}" hint-placeholder-val="{{ false }}"><td style="text-align: center; font-weight: 700; background: #5DCAA5; color: #04342C; border-bottom: 1px solid #e1e1e6; border-left: 1px solid #e1e1e6">{{c.c}}</td></sc-if>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: #505059">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #FAC775"></span>Pouca gente</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #E1F5EE; border: 1px solid #9FE1CB"></span>Médio</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #9FE1CB"></span>Bom</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #5DCAA5"></span>Equipe cheia</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const P = [
+      ['Ana', 'Moda', 'Ter', 'A'], ['Bruno', 'Moda', 'Qua', 'B'], ['Carla', 'Moda', 'Qui', 'C'],
+      ['Diego', 'Eletro', 'Seg', 'A'], ['Elisa', 'Eletro', 'Ter', 'B'], ['Fábio', 'Eletro', 'Qui', 'C'],
+      ['Gabi', 'Crediário', 'Qua', 'A'], ['Hugo', 'Crediário', 'Qui', 'B'],
+      ['Iara', 'Gerência', 'Seg', 'A'], ['João', 'Gerência', 'Qua', 'B']
+    ];
+    const lv = (c) => ({ c, l1: c <= 4, l2: c > 4 && c <= 6, l3: c > 6 && c <= 8, l4: c > 8 });
+    const days = DAYS.map((d) => {
+      const offs = P.filter((p) => p[2] === d).map((p) => ({ name: p[0], sector: p[1] }));
+      return Object.assign({ d, offs, empty: offs.length === 0, emptyLabel: d === 'Sáb' ? 'Ninguém folga' : 'Sem folgas' }, lv(P.length - offs.length));
+    });
+    const BL = [['A', '11h00–12h36'], ['B', '12h36–14h12'], ['C', '14h12–15h48']];
+    const blocks = BL.map(([k, label]) => ({
+      label,
+      who: P.filter((p) => p[3] === k).map((p) => p[0] + ' (' + p[1] + ')').join(', '),
+      cells: DAYS.map((d) => lv(P.filter((p) => p[2] !== d && p[3] !== k).length))
+    }));
+    return { days, dayNames: DAYS.map((d) => ({ d })), blocks };
+  }
+}
+</script>
+</body>
+</html>

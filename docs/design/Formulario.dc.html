@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Montar escala (computador)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+input::placeholder{color:#6b6b75}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1180px; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121">
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e1e1e6">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 20px; font-weight: 700; color: #006847">Escala 5x2</span><span style="font-size: 15px; color: #505059">Grupo Lebes</span></div>
+<a href="Parametros.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 12px; border-radius: 8px; background: #fff4e0; color: #6b3d00">Parâmetros (homologação)</a>
+</header>
+<main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700">Montar escala da semana</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #505059">Informe a equipe da filial. O sistema sugere a folga e o horário de almoço de cada pessoa.</p>
+</div>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; font-size: 14px; font-weight: 600">Nome da filial
+<input type="text" placeholder="Filial 042 — Centro" style="height: 50px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #fff; color: #212121">
+</label>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #505059">
+<span style="font-weight: 600; color: #212121">Funcionamento da loja</span>
+<span>08h30–18h30, de segunda a sábado. Domingo fechada.</span>
+<span style="font-size: 13px">Vem dos parâmetros. Todos trabalham das 08h30 às 18h30, com 1h36 de almoço.</span>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{sectors}}" as="s" hint-placeholder-count="3">
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">{{s.name}}</h2>
+<span style="font-size: 13px; color: #505059">{{s.count}}</span>
+</div>
+<sc-for list="{{s.people}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; gap: 8px; align-items: center">
+<input type="text" value="{{p.name}}" aria-label="{{p.label}}" style="flex: 1; min-width: 0; height: 50px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #fff; color: #212121">
+<button type="button" aria-label="{{p.remove}}" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid #e1e1e6; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#505059" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+<button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px dashed #8a8a94; background: #fff; font-family: inherit; font-size: 15px; font-weight: 600; color: #006847; cursor: pointer">+ Adicionar pessoa</button>
+<span style="font-size: 13px; color: #505059">Mínimo 2, máximo 8 pessoas.</span>
+</section>
+</sc-for>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Gerência</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Gerente
+<input type="text" value="Iara" style="height: 50px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #fff; color: #212121">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Gerente administrativo (opcional)
+<input type="text" value="João" style="height: 50px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #fff; color: #212121">
+</label>
+<span style="font-size: 13px; color: #505059">Os dois nunca folgam no mesmo dia. Sem administrativo, a folga do gerente gera um aviso.</span>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px">
+<p style="margin: 0; font-size: 14px; color: #505059; max-width: 560px">Nada é salvo. Se a página for recarregada, a equipe precisa ser preenchida de novo.</p>
+<a href="Resultado.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 32px; border-radius: 16px; background: #ff9e1b; color: #212121; font-size: 17px; font-weight: 700; text-decoration: none">Gerar escala</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [['Moda', ['Ana', 'Bruno', 'Carla']], ['Eletro', ['Diego', 'Elisa', 'Fábio']], ['Crediário', ['Gabi', 'Hugo']]];
+    return {
+      sectors: S.map(([name, ps]) => ({
+        name,
+        count: ps.length + ' pessoas',
+        people: ps.map((n, i) => ({ name: n, label: name + ', pessoa ' + (i + 1), remove: 'Remover ' + n }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

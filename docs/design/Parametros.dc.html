@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Parâmetros de homologação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1560px; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121">
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e1e1e6">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 20px; font-weight: 700; color: #006847">Escala 5x2</span><span style="font-size: 15px; color: #505059">Grupo Lebes</span></div>
+<a href="Formulario.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">Voltar para a escala</a>
+</header>
+<div role="note" style="background: #fff4e0; border-bottom: 1px solid #ff9e1b; padding: 12px 32px; font-size: 15px; font-weight: 600; color: #6b3d00">Somente homologação. Este painel não existe na versão de produção.</div>
+<main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700">Parâmetros</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #505059">Os valores ficam no link da página. Copie o link para mandar exatamente esta configuração para outra pessoa testar.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Loja e jornada</h2>
+<sc-for list="{{jornada}}" as="f" hint-placeholder-count="5">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">{{f.label}}<input type="text" value="{{f.value}}" style="width: 120px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></label>
+</sc-for>
+</section>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Almoço</h2>
+<sc-for list="{{almoco}}" as="f" hint-placeholder-count="3">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">{{f.label}}<input type="text" value="{{f.value}}" style="width: 120px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></label>
+</sc-for>
+<div style="border-radius: 8px; background: #f2f2f4; padding: 12px 14px; font-size: 14px; line-height: 21px; color: #505059"><strong style="color: #212121">Blocos calculados: 3</strong><br>11h00–12h36, 12h36–14h12 e 14h12–15h48.</div>
+</section>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Folgas</h2>
+<span style="font-size: 15px">Dias sem folga</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{dias}}" as="d" hint-placeholder-count="6">
+<sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" style="min-width: 52px; min-height: 44px; border-radius: 22px; border: 1px solid #006847; background: #006847; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700">{{d.d}}</button></sc-if>
+<sc-if value="{{d.off}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" style="min-width: 52px; min-height: 44px; border-radius: 22px; border: 1px solid #8a8a94; background: #fff; color: #212121; font-family: inherit; font-size: 15px; font-weight: 600">{{d.d}}</button></sc-if>
+</sc-for>
+</div>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">Dia com limite de folgas (R14)<select style="width: 140px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 16px; background: #fff; color: #212121"><option>Sexta</option><option>Nenhum</option></select></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">Máx. folgas por setor no dia<input type="text" value="1" style="width: 120px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></label>
+</section>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Setores</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 80px 80px; gap: 8px; font-size: 13px; font-weight: 600; color: #505059"><span>Setor</span><span style="text-align: right">Mín.</span><span style="text-align: right">Máx.</span></div>
+<sc-for list="{{setores}}" as="s" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 80px 80px; gap: 8px; align-items: center; font-size: 15px"><span>{{s.n}}</span><input type="text" value="{{s.min}}" aria-label="{{s.minLabel}}" style="height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"><input type="text" value="{{s.max}}" aria-label="{{s.maxLabel}}" style="height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></div>
+</sc-for>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">Mínimo no setor durante o almoço<input type="text" value="1" style="width: 120px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></label>
+</section>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Prioridade dos critérios</h2>
+<sc-for list="{{criterios}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e1e1e6; border-radius: 12px; font-size: 15px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #f2f2f4; display: flex; align-items: center; justify-content: center; font-weight: 700">{{c.n}}</span>
+<span style="flex: 1">{{c.t}}</span>
+<button type="button" aria-label="{{c.up}}" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #e1e1e6; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#505059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+<button type="button" aria-label="{{c.down}}" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #e1e1e6; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#505059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+</sc-for>
+</section>
+<section style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #006847">Cores das contagens</h2>
+<sc-for list="{{cores}}" as="c" hint-placeholder-count="3">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">{{c.label}}<input type="text" value="{{c.value}}" style="width: 120px; height: 44px; border: 1px solid #8a8a94; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px; text-align: right; color: #212121; background: #fff"></label>
+</sc-for>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 8px">
+<button type="button" style="min-height: 58px; padding: 0 28px; border-radius: 16px; border: 0; background: #ff9e1b; color: #212121; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Aplicar</button>
+<button type="button" style="min-height: 58px; padding: 0 24px; border-radius: 16px; border: 0; background: #e7e7e7; color: #212121; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Copiar link com estes parâmetros</button>
+<button type="button" style="min-height: 58px; padding: 0 20px; border-radius: 16px; border: 1px solid #8a8a94; background: #fff; color: #212121; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Restaurar padrão</button>
+<span style="font-size: 14px; color: #505059">Código destes parâmetros: p-0001. Ele aparece no rodapé da imagem baixada.</span>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    return {
+      jornada: [
+        { label: 'Abertura da loja', value: '08:30' },
+        { label: 'Fechamento da loja', value: '18:30' },
+        { label: 'Jornada diária', value: '8h24' },
+        { label: 'Intervalo de almoço', value: '1h36' },
+        { label: 'Máx. horas seguidas sem intervalo', value: '6h' }
+      ],
+      almoco: [
+        { label: 'Início do primeiro bloco', value: '11:00' },
+        { label: 'Limite de saída para o almoço', value: '14:12' },
+        { label: 'Duração do bloco', value: '1h36' }
+      ],
+      dias: days.map((d) => ({ d, on: d === 'Sáb', off: d !== 'Sáb' })),
+      setores: [['Moda', 2, 8], ['Eletro', 2, 8], ['Crediário', 2, 8], ['Gerência', 1, 2]].map(([n, min, max]) => ({ n, min, max, minLabel: 'Mínimo de ' + n, maxLabel: 'Máximo de ' + n })),
+      criterios: ['Espalhar as folgas do setor', 'Manter a folga de sempre (domingo aberto)', 'Equilibrar os almoços'].map((t, i) => ({ n: i + 1, t, up: 'Subir: ' + t, down: 'Descer: ' + t })),
+      cores: [
+        { label: 'Amarelo: setor com até', value: '1 pessoa' },
+        { label: 'Vermelho: setor com', value: '0 pessoas' },
+        { label: 'Verde: setor com', value: '2 ou mais' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

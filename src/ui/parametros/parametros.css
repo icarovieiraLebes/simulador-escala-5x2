@@ -1,0 +1,142 @@
+/* Painel de parâmetros (Parametros.dc.html, Estados.dc.html). Só existe em homologação. */
+
+.faixa-homolog {
+  background: var(--homolog-fundo);
+  border-bottom: 1px solid var(--laranja);
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--homolog-texto);
+}
+.parametros-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.parametros-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.parametro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.parametro label,
+.parametro .rotulo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+.parametro .campo {
+  width: 120px;
+  height: 44px;
+  padding: 0 12px;
+  text-align: right;
+  flex: none;
+}
+.parametro select.campo {
+  width: 150px;
+  text-align: left;
+  padding: 0 10px;
+}
+.dias-pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dias-pilulas .pilula {
+  min-width: 52px;
+  border-radius: 22px;
+  border-color: var(--borda-campo);
+  padding: 0 12px;
+}
+.dias-pilulas .pilula[aria-pressed='true'] {
+  border-color: var(--verde);
+}
+.blocos-calculados {
+  border-radius: 8px;
+  background: var(--cabecalho-tabela);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--secundario);
+}
+.blocos-calculados strong {
+  color: var(--texto);
+}
+.setores-tabela {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 80px;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+}
+.setores-tabela .cabeca {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secundario);
+}
+.setores-tabela .campo {
+  height: 44px;
+  padding: 0 10px;
+  text-align: right;
+}
+.criterios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.criterios li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  font-size: 15px;
+}
+.criterios .numero {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--cabecalho-tabela);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex: none;
+}
+.criterios .texto {
+  flex: 1;
+}
+.criterios button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secundario);
+  flex: none;
+}
+.parametros-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+.parametros-acoes > span {
+  font-size: 14px;
+  color: var(--secundario);
+}

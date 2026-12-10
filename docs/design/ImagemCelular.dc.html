@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Baixar imagem (celular)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: #fff; border-bottom: 1px solid #e1e1e6"><a href="ResultadoCelular.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none">← Escala</a><span style="font-size: 16px; font-weight: 700">Imagem da escala</span><span style="width: 56px"></span></header>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 358px; height: 332px; overflow: hidden; border-radius: 12px; border: 1px solid #e1e1e6; background: #fff">
+<div style="width: 1080px; height: 1000px; transform: scale(0.3315); transform-origin: 0 0">
+<dc-import name="Main" hint-size="1080px,1000px"></dc-import>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #505059">
+<span style="font-weight: 700; color: #212121">escala-filial-042-semana.png</span>
+<span>1080 px de largura, a mesma no celular e no computador.</span>
+<span>Rodapé: filial, data de geração e parâmetros p-0001.</span>
+</div>
+<div style="background: #f2f2f4; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 19px; color: #505059">No iPhone, use Compartilhar e escolha "Salvar imagem" ou o WhatsApp direto.</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 24px; background: #fff; border-top: 1px solid #e1e1e6">
+<button type="button" style="min-height: 52px; border-radius: 16px; border: 0; background: #ff9e1b; color: #212121; font-family: inherit; font-size: 16px; font-weight: 700">Compartilhar imagem</button>
+<button type="button" style="min-height: 52px; border-radius: 16px; border: 0; background: #e7e7e7; color: #212121; font-family: inherit; font-size: 16px; font-weight: 700">Salvar no aparelho</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

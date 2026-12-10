@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Detalhe do dia por horário</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 1080px; height: 960px; box-sizing: border-box; padding: 48px; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600; color: #006847">Escala 5x2 · Filial [NOME DA FILIAL]</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700">Detalhe do dia</h1>
+<p style="margin: 0; font-size: 16px; color: #505059">Escolha um dia para ver quem está em cada setor ao longo do horário. Dados fictícios.</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{dayButtons}}" as="b" hint-placeholder-count="6">
+<sc-if value="{{b.on}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{b.pick}}" aria-pressed="true" style="font-family: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 0 18px; border-radius: 16px; border: 1px solid #006847; background: #006847; color: #fff; cursor: pointer">{{b.label}}</button>
+</sc-if>
+<sc-if value="{{b.off}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{b.pick}}" aria-pressed="false" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 16px; border: 1px solid #e1e1e6; background: #fff; color: #212121; cursor: pointer">{{b.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+<div style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px">
+<span></span>
+<div style="position: relative; height: 18px">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="10">
+<span style="position: absolute; left: {{t.left}}; transform: translateX(-50%); font-size: 13px; color: #505059">{{t.label}}</span>
+</sc-for>
+</div>
+</div>
+<sc-for list="{{sectors}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 10px; margin-top: 6px; border-top: 1px solid #e1e1e6">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 15px; font-weight: 700; color: #006847">{{s.name}}</span>
+<div style="position: relative; height: 26px">
+<sc-for list="{{s.segs}}" as="g" hint-placeholder-count="5">
+<sc-if value="{{g.zero}}" hint-placeholder-val="{{ false }}"><div title="{{g.range}}" style="position: absolute; top: 0; height: 26px; left: {{g.left}}; width: {{g.width}}; background: #F7C1C1; color: #791F1F; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-right: 2px solid #fff; box-sizing: border-box">{{g.c}}</div></sc-if>
+<sc-if value="{{g.one}}" hint-placeholder-val="{{ false }}"><div title="{{g.range}}" style="position: absolute; top: 0; height: 26px; left: {{g.left}}; width: {{g.width}}; background: #FAC775; color: #633806; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-right: 2px solid #fff; box-sizing: border-box">{{g.c}}</div></sc-if>
+<sc-if value="{{g.many}}" hint-placeholder-val="{{ true }}"><div title="{{g.range}}" style="position: absolute; top: 0; height: 26px; left: {{g.left}}; width: {{g.width}}; background: #9FE1CB; color: #085041; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-right: 2px solid #fff; box-sizing: border-box">{{g.c}}</div></sc-if>
+</sc-for>
+</div>
+</div>
+<sc-for list="{{s.people}}" as="p" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center">
+<span style="font-size: 14px">{{p.name}}</span>
+<div style="position: relative; height: 22px">
+<sc-if value="{{p.folga}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 2px; left: 0; width: 100%; height: 18px; border-radius: 4px; background: #FAECE7; color: #712B13; font-size: 12px; font-weight: 600; display: flex; align-items: center; padding-left: 8px; box-sizing: border-box">Folga</div>
+</sc-if>
+<sc-if value="{{p.work}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 2px; height: 18px; border-radius: 4px; left: 0; width: {{p.bW}}; background: #5DCAA5"></div>
+<div style="position: absolute; top: 2px; height: 18px; border-radius: 4px; left: {{p.lL}}; width: {{p.lW}}; border: 1px dashed #a9a9b2; box-sizing: border-box; font-size: 12px; color: #505059; display: flex; align-items: center; justify-content: center">almoço</div>
+<div style="position: absolute; top: 2px; height: 18px; border-radius: 4px; left: {{p.aL}}; width: {{p.aW}}; background: #5DCAA5"></div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: #505059">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #5DCAA5"></span>Na loja</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; border: 1px dashed #a9a9b2; box-sizing: border-box"></span>Almoço</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #FAECE7"></span>Folga</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #F7C1C1"></span>Setor descoberto</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #FAC775"></span>1 pessoa no setor</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #9FE1CB"></span>2 ou mais</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { day: 'Qua' };
+  }
+  renderVals() {
+    const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const T0 = 510, W = 600;
+    const BK = { A: [660, 756], B: [756, 852], C: [852, 948] };
+    const SEC = [
+      ['Moda', [['Ana', 'Ter', 'A'], ['Bruno', 'Qua', 'B'], ['Carla', 'Qui', 'C']]],
+      ['Eletro', [['Diego', 'Seg', 'A'], ['Elisa', 'Ter', 'B'], ['Fábio', 'Qui', 'C']]],
+      ['Crediário', [['Gabi', 'Qua', 'A'], ['Hugo', 'Qui', 'B']]],
+      ['Gerência', [['Iara', 'Seg', 'A'], ['João', 'Qua', 'B']]]
+    ];
+    const SG = [[510, 660], [660, 756], [756, 852], [852, 948], [948, 1110]];
+    const pc = (m) => ((m - T0) / W * 100).toFixed(2) + '%';
+    const wd = (a, b) => ((b - a) / W * 100).toFixed(2) + '%';
+    const fm = (m) => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+    const day = this.state.day;
+    const all = SEC.flatMap((s) => s[1]);
+    const dayButtons = DAYS.map((d) => ({
+      label: d + ' · ' + all.filter((p) => p[1] !== d).length + ' na loja',
+      on: d === day,
+      off: d !== day,
+      pick: () => this.setState({ day: d })
+    }));
+    const ticks = [];
+    for (let h = 9; h <= 18; h++) ticks.push({ left: pc(h * 60), label: h + 'h' });
+    const sectors = SEC.map(([name, ps]) => ({
+      name,
+      segs: SG.map(([a, b]) => {
+        const c = ps.filter(([n, f, k]) => f !== day && !(BK[k][0] <= a && BK[k][1] >= b)).length;
+        return { left: pc(a), width: wd(a, b), c, range: fm(a) + '–' + fm(b), zero: c === 0, one: c === 1, many: c >= 2 };
+      }),
+      people: ps.map(([n, f, k]) => {
+        const [a, b] = BK[k];
+        return { name: n, folga: f === day, work: f !== day, bW: wd(T0, a), lL: pc(a), lW: wd(a, b), aL: pc(b), aW: wd(b, T0 + W) };
+      })
+    }));
+    return { dayButtons, ticks, sectors };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Resultado: por dia (celular)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: #fff; border-bottom: 1px solid #e1e1e6"><a href="FormularioCelular.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none">← Equipe</a><span style="font-size: 16px; font-weight: 700">Escala da semana</span><span style="width: 56px"></span></header>
+<nav aria-label="Visões" style="display: flex; margin: 12px 16px 0; padding: 4px; border-radius: 14px; background: #e7e7e7">
+<a href="ResultadoCelular.dc.html" aria-current="page" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #fff; font-size: 14px; font-weight: 700; color: #212121; text-decoration: none">Por dia</a>
+<a href="GradeCelular.dc.html" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 14px; font-weight: 600; color: #505059; text-decoration: none">Grade</a>
+<a href="AlmocosCelular.dc.html" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 14px; font-weight: 600; color: #505059; text-decoration: none">Almoços</a>
+<a href="HoraCelular.dc.html" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 14px; font-weight: 600; color: #505059; text-decoration: none">Por hora</a>
+</nav>
+<div role="group" aria-label="Qual semana calcular" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 16px 0; padding: 0 12px; min-height: 44px; border: 1px solid #e1e1e6; border-radius: 12px; background: #fff"><span style="font-size: 14px; font-weight: 600">Calcular com loja aberta no domingo</span><button type="button" role="switch" aria-checked="false" aria-label="Calcular com loja aberta no domingo" style="flex: none; width: 52px; height: 30px; border-radius: 15px; border: 0; background: #8a8a94; position: relative; padding: 0"><span style="position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff"></span></button></div>
+<div style="padding: 10px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="background: #fcebeb; border: 1px solid #f09595; border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 20px; color: #791f1f"><strong>1 aviso:</strong> quarta, 12h36–14h12, o Crediário fica sem ninguém.</div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700">{{d.d}}</span>
+<span style="font-size: 14px; color: #505059">{{d.offs}}</span>
+</div>
+<sc-if value="{{d.full}}" hint-placeholder-val="{{ false }}"><span style="flex: none; border-radius: 6px; padding: 2px 8px; font-size: 14px; font-weight: 700; background: #5dcaa5; color: #04342c">{{d.n}}</span></sc-if>
+<sc-if value="{{d.mid}}" hint-placeholder-val="{{ true }}"><span style="flex: none; border-radius: 6px; padding: 2px 8px; font-size: 14px; font-weight: 700; background: #9fe1cb; color: #085041">{{d.n}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 12px 16px 24px; background: #fff; border-top: 1px solid #e1e1e6">
+<a href="ImagemCelular.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; background: #ff9e1b; color: #212121; font-size: 15px; font-weight: 700; text-decoration: none">Baixar imagem</a>
+<a href="WhatsAppCelular.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; background: #e7e7e7; color: #212121; font-size: 15px; font-weight: 700; text-decoration: none">Texto WhatsApp</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      days: [
+        ['Segunda', 'Folgam: Diego (Eletro), Iara (Gerência)', 8],
+        ['Terça', 'Folgam: Ana (Moda), Elisa (Eletro)', 8],
+        ['Quarta', 'Folgam: Bruno, Gabi, João', 7],
+        ['Quinta', 'Folgam: Carla, Fábio, Hugo', 7],
+        ['Sexta', 'Sem folgas', 10],
+        ['Sábado', 'Ninguém folga', 10]
+      ].map(([d, offs, n]) => ({ d, offs, n: n + ' na loja', full: n > 8, mid: n <= 8 }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Texto para WhatsApp</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#006847}a:hover{color:#004d35}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1000px; background: #fafafa; font-family: 'Gantari', system-ui, sans-serif; color: #212121">
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e1e1e6">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 20px; font-weight: 700; color: #006847">Escala 5x2</span><span style="font-size: 15px; color: #505059">Grupo Lebes</span></div>
+<a href="Parametros.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 12px; border-radius: 8px; background: #fff4e0; color: #6b3d00">Parâmetros (homologação)</a>
+</header>
+<main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<a href="Resultado.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">← Voltar para a escala</a>
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700">Texto para WhatsApp</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #505059">Um texto curto por pessoa, para os vendedores verem a própria folga e o horário de almoço. Sem tabela: no WhatsApp as colunas não se alinham.</p>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #505059">Os asteriscos viram negrito quando a mensagem é enviada.</p>
+<button type="button" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 58px; padding: 0 28px; border-radius: 16px; border: 0; background: #ff9e1b; color: #212121; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M4 16V5a1 1 0 0 1 1-1h11"></path></svg>Copiar texto</button>
+<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #e1f5ee; color: #085041; font-size: 14px; font-weight: 600">Estado depois do clique: Texto copiado</div>
+</div>
+<section aria-label="Prévia do texto" style="flex: 1 1 460px; background: #fff; border: 1px solid #e1e1e6; border-radius: 12px; padding: 24px">
+<p style="margin: 0; font-size: 16px; line-height: 25px; white-space: pre-line">*Escala 5x2 · [NOME DA FILIAL]*
+Loja: 08h30–18h30, de segunda a sábado
+
+*Moda*
+• Ana: folga terça · almoço 11h00–12h36
+• Bruno: folga quarta · almoço 12h36–14h12
+• Carla: folga quinta · almoço 14h12–15h48
+
+*Eletro*
+• Diego: folga segunda · almoço 11h00–12h36
+• Elisa: folga terça · almoço 12h36–14h12
+• Fábio: folga quinta · almoço 14h12–15h48
+
+*Crediário*
+• Gabi: folga quarta · almoço 11h00–12h36
+• Hugo: folga quinta · almoço 12h36–14h12
+
+*Gerência*
+• Iara: folga segunda · almoço 11h00–12h36
+• João: folga quarta · almoço 12h36–14h12
+
+Domingo: loja fechada.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

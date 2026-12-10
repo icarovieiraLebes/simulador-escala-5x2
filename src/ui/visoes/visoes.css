@@ -1,0 +1,494 @@
+/* Visões do resultado: grade/imagem (Main.dc.html, GradeDomingo.dc.html), grade compacta
+   (GradeCelular), folgas por dia e almoços (Almocos, ResultadoCelular, AlmocosCelular),
+   hora a hora (DetalheDia, HoraCelular). */
+
+/* ---------- Grade da semana = imagem baixada (largura fixa 1080 px) ---------- */
+
+.grade-imagem {
+  width: 1080px;
+  box-sizing: border-box;
+  padding: 48px;
+  background: #fafafa;
+  font-family: var(--fonte);
+  color: #212121;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.grade-imagem-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.grade-imagem-marca {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006847;
+}
+.grade-imagem-titulo {
+  margin: 0;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+}
+.grade-imagem-subtitulo {
+  margin: 0;
+  font-size: 16px;
+  color: #505059;
+}
+.grade-moldura {
+  background: #fff;
+  border: 1px solid #e1e1e6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.grade-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+}
+.grade-tabela th,
+.grade-tabela td {
+  border-bottom: 1px solid #e1e1e6;
+  text-align: center;
+  padding: 10px 4px;
+}
+.grade-tabela thead th {
+  font-weight: 600;
+  color: #505059;
+  background: #f2f2f4;
+}
+.grade-tabela thead th + th,
+.grade-tabela td,
+.grade-tabela .linha-total td {
+  border-left: 1px solid #e1e1e6;
+}
+.grade-tabela .col-pessoa,
+.grade-tabela th[scope='row'] {
+  text-align: left;
+  padding: 10px 16px;
+}
+.grade-tabela th[scope='row'] {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grade-tabela .linha-setor th {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #006847;
+  background: #fafafa;
+  text-align: left;
+}
+.grade-tabela .col-almoco {
+  font-size: 14px;
+  color: #505059;
+}
+.grade-tabela .linha-total th,
+.grade-tabela .linha-total td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.celula-movida {
+  background: #fff;
+  color: #712b13;
+  font-weight: 600;
+}
+.celula-movida span {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 2px dashed #712b13;
+  border-radius: 6px;
+}
+.grade-imagem-rodape {
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px solid #e1e1e6;
+  font-size: 14px;
+  color: #505059;
+}
+
+/* ---------- Grade compacta (celular) ---------- */
+
+.grade-compacta {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  overflow: hidden;
+}
+.grade-compacta table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+}
+.grade-compacta th,
+.grade-compacta td {
+  border-bottom: 1px solid var(--borda);
+  text-align: center;
+  padding: 8px 0;
+}
+.grade-compacta thead th {
+  font-weight: 600;
+  color: var(--secundario);
+  background: var(--cabecalho-tabela);
+}
+.grade-compacta thead th + th,
+.grade-compacta td {
+  border-left: 1px solid var(--borda);
+}
+.grade-compacta .col-pessoa {
+  width: 86px;
+}
+.grade-compacta th[scope='row'],
+.grade-compacta .col-pessoa {
+  text-align: left;
+  padding: 8px 10px;
+}
+.grade-compacta th[scope='row'] {
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grade-compacta .linha-setor th {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--verde);
+  background: var(--fundo);
+  text-align: left;
+}
+.grade-compacta .celula-folga {
+  font-weight: 700;
+}
+.grade-compacta .celula-movida span {
+  padding: 0 3px;
+  border-width: 2px;
+  border-radius: 4px;
+}
+.grade-compacta .linha-total th,
+.grade-compacta .linha-total td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+
+/* ---------- Folgas por dia ---------- */
+
+.folgas-cartoes {
+  display: grid;
+  gap: 12px;
+}
+.folga-cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  padding: 12px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.folga-cartao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.folga-cartao-topo strong {
+  font-size: 16px;
+}
+.selo {
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.folga-pessoa {
+  display: flex;
+  flex-direction: column;
+}
+.folga-pessoa span:first-child {
+  font-size: 15px;
+}
+.folga-pessoa span:last-child {
+  font-size: 13px;
+  color: var(--secundario);
+}
+.folgas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.folgas-lista li {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.folgas-lista .dia {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.folgas-lista .dia strong {
+  font-size: 16px;
+}
+.folgas-lista .dia span {
+  font-size: 14px;
+  color: var(--secundario);
+}
+
+/* ---------- Almoços ---------- */
+
+.almocos-moldura {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  overflow-x: auto;
+}
+.almocos-tabela {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+}
+.almocos-tabela th,
+.almocos-tabela td {
+  border-bottom: 1px solid var(--borda);
+  text-align: center;
+}
+.almocos-tabela thead th {
+  padding: 10px 4px;
+  font-weight: 600;
+  color: var(--secundario);
+  background: var(--cabecalho-tabela);
+}
+.almocos-tabela thead th + th,
+.almocos-tabela td {
+  border-left: 1px solid var(--borda);
+}
+.almocos-tabela thead th:first-child {
+  width: 340px;
+  text-align: left;
+  padding: 10px 16px;
+}
+.almocos-tabela th[scope='row'] {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.almocos-tabela th[scope='row'] strong {
+  display: block;
+}
+.almocos-tabela th[scope='row'] span {
+  font-size: 14px;
+  color: var(--secundario);
+}
+.almocos-tabela td {
+  font-weight: 700;
+}
+.almocos-tabela tbody tr:last-child th,
+.almocos-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+.almoco-cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.almoco-cartao h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.almoco-cartao p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secundario);
+}
+.almoco-dias {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.almoco-dias li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--secundario);
+}
+.almoco-dias li span:last-child {
+  width: 100%;
+  text-align: center;
+  border-radius: 6px;
+  padding: 3px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Hora a hora ---------- */
+
+.hora-dias {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hora-dias.celular {
+  display: grid;
+  gap: 6px;
+}
+.hora-dias.celular .pilula {
+  padding: 0;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.hora-quadro {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hora-quadro.celular {
+  padding: 10px 12px;
+  gap: 3px;
+}
+.hora-linha {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.hora-quadro.celular .hora-linha {
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 8px;
+}
+.hora-trilha {
+  position: relative;
+  height: 22px;
+}
+.hora-marcas {
+  height: 18px;
+}
+.hora-marcas span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--secundario);
+}
+.hora-setor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid var(--borda);
+}
+.hora-quadro.celular .hora-setor {
+  gap: 3px;
+  padding-top: 6px;
+  margin-top: 3px;
+}
+.hora-setor-nome {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--verde);
+}
+.hora-quadro.celular .hora-setor-nome {
+  font-size: 13px;
+}
+.hora-faixas {
+  height: 26px;
+}
+.hora-quadro.celular .hora-faixas {
+  height: 22px;
+}
+.hora-faixa {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border-right: 2px solid #fff;
+}
+.hora-pessoa-nome {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hora-quadro.celular .hora-pessoa-nome {
+  font-size: 13px;
+}
+.hora-trabalho,
+.hora-almoco,
+.hora-folga {
+  position: absolute;
+  top: 2px;
+  height: 18px;
+  border-radius: 4px;
+}
+.hora-quadro.celular .hora-trilha {
+  height: 18px;
+}
+.hora-quadro.celular .hora-trabalho,
+.hora-quadro.celular .hora-almoco,
+.hora-quadro.celular .hora-folga {
+  height: 14px;
+}
+.hora-trabalho {
+  background: var(--n4-fundo);
+}
+.hora-almoco {
+  border: 1px dashed var(--almoco-borda);
+  font-size: 12px;
+  color: var(--secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hora-folga {
+  left: 0;
+  width: 100%;
+  background: var(--folga-fundo);
+  color: var(--folga-texto);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+.hora-quadro.celular .hora-folga {
+  font-size: 11px;
+  font-weight: 700;
+  padding-left: 6px;
+}

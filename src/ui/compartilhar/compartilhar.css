@@ -1,0 +1,119 @@
+/* Telas de texto para WhatsApp (WhatsApp.dc.html, WhatsAppCelular.dc.html) e imagem (ImagemCelular.dc.html). */
+
+.whatsapp-conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.whatsapp-explicacao {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.whatsapp-explicacao p {
+  margin: 0;
+}
+.whatsapp-previa {
+  flex: 1 1 460px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  padding: 24px;
+}
+.whatsapp-previa p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 25px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.estado-copiado {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+.estado-erro {
+  background: var(--alerta-fundo);
+  color: var(--alerta-texto);
+}
+
+.celular-corpo {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.celular-corpo .whatsapp-previa {
+  padding: 12px 14px;
+  flex: none;
+}
+.celular-corpo .whatsapp-previa p {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.imagem-corpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+.imagem-previa {
+  border-radius: var(--raio-cartao);
+  border: 1px solid var(--borda);
+  background: #fff;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.imagem-previa img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.imagem-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--secundario);
+}
+.imagem-info strong {
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.imagem-nota {
+  background: var(--cabecalho-tabela);
+  border-radius: var(--raio-cartao);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--secundario);
+}
+.imagem-acoes {
+  flex-direction: column;
+}
+.imagem-acoes.computador {
+  position: static;
+  border: 0;
+  padding: 0;
+  background: none;
+  flex-direction: row;
+}

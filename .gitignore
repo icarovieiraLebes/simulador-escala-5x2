@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-homolog/
+test-results/
+playwright-report/
+.tmp/
+.vercel/
+*.log

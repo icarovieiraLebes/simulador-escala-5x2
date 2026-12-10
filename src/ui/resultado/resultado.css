@@ -1,0 +1,164 @@
+/* Resultado (Resultado.dc.html; celular: ResultadoCelular/GradeCelular/AlmocosCelular/HoraCelular.dc.html). */
+
+.resultado-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.resultado-topo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.resultado-topo-texto p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--secundario);
+}
+.resultado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.seletor-semana {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.seletor-semana > span {
+  font-size: 14px;
+  color: var(--secundario);
+}
+
+.avisos {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+}
+.avisos-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.avisos-corpo strong.avisos-titulo {
+  font-size: 16px;
+}
+.avisos-corpo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.link-aviso {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  min-height: 24px;
+}
+.resumo-regras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--secundario);
+}
+
+.abas {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+}
+.abas [role='tab'] {
+  padding: 12px 16px;
+  min-height: var(--alvo-toque);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--secundario);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.abas [role='tab'][aria-selected='true'] {
+  font-weight: 700;
+  color: var(--verde);
+  border-bottom-color: var(--verde);
+}
+.painel-aba {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.painel-aba:focus-visible {
+  outline-offset: 6px;
+}
+.previa-grade {
+  overflow-x: auto;
+  border-radius: var(--raio-cartao);
+  border: 1px solid var(--borda);
+}
+
+/* Celular */
+.abas-celular {
+  display: flex;
+  margin: 12px 16px 0;
+}
+.abas-celular [role='tab'] {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 14px;
+}
+.linha-domingo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 16px 0;
+  padding: 0 12px;
+  min-height: var(--alvo-toque);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  font-size: 14px;
+  font-weight: 600;
+}
+.faixa-domingo {
+  margin: 8px 16px 0;
+  padding: 8px 12px;
+  border-radius: var(--raio-cartao);
+  background: var(--atencao-fundo);
+  color: var(--atencao-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+.resultado-celular-corpo {
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.avisos-compactos {
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.avisos-compactos ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.avisos-compactos .link-aviso {
+  margin-top: 4px;
+  min-height: 32px;
+}
